@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>M-Pesa Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>💳 Pay via M-Pesa</h1>
+
+<p>Send payment to:</p>
+<p><strong>Till Number:</strong> 0728586620</p>
+<p><strong>Amount:</strong> As shown</p>
+
+<input id="txcode" placeholder="Enter M-Pesa Transaction Code"><br><br>
+
+<button onclick="submitPayment()">Submit Payment</button>
+
+<script>
+function submitPayment() {
+  const code = document.getElementById("txcode").value;
+  if(code.length < 5) {
+    alert("Enter a valid transaction code");
+    return;
+  }
+  localStorage.setItem("mpesaCode", code);
+  alert("Payment submitted. Await admin approval.");
+  window.location.href = "match.html";
+}
+</script>
+
+</body>
+</html>

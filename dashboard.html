@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Pacetech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<h2>🎮 Pacetech Gaming Zone</h2>
+<p>Welcome Challenger. Choose your battle.</p>
+
+<div class="card">
+  <h3>⚔️ Competitive Match</h3>
+  <p>1v1 Ranked Match</p>
+  <button onclick="location.href='payment.html'">Join Match</button>
+</div>
+
+<div class="card">
+  <h3>🏆 Leaderboard</h3>
+  <p>See top players</p>
+  <button onclick="location.href='leaderboard.html'">View Rankings</button>
+</div>
+
+<div class="card">
+  <h3>📤 Submit Results</h3>
+  <p>Upload match screenshot</p>
+  <button onclick="location.href='upload.html'">Upload</button>
+</div>
+body>
+
+<h1>🎮 Gaming Dashboard</h1>
+
+<button onclick="goMatch()">Join Match</button><br><br>
+<button onclick="goUpload()">Upload Result</button><br><br>
+<button onclick="goBoard()">Leaderboard</button>
+<button onclick="goTournament()">Join Tournament</button><br><br>
+
+<script>
+function goMatch() {
+  window.location.href = "payment.html";
+}
+function goUpload() {
+  window.location.href = "upload.html";
+}
+function goBoard() {
+  window.location.href = "leaderboard.html";
+}
+function goTournament() {
+  window.location.href = "tournament.html";
+}
+</script>
+
+<p id="welcome"></p>
+
+<script>
+document.getElementById("welcome").innerText =
+  "Welcome, " + (localStorage.getItem("player") || "Challenger");
+</script>
+</body>
+</html>
+<div class="card">
+  <h3>🏆 Tournament Mode</h3>
+  <p>Bracket-style competition</p>
+  <button onclick="location.href='tournament.html'">Join Tournament</button>
+</div>

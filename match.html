@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Match Arranged | Pacetech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🎯 Match Arranged</h2>
+<p class="status">🔥 Ranked Match • High Stakes</p>
+
+<p id="game"></p>
+<p><strong>Game:</strong> <span id="game"></span></p>
+<p id="opponent"></p>
+
+<p>Game starts immediately. Play and upload your final result.</p>
+
+<button onclick="goUpload()">Upload Screenshot</button>
+
+<script>
+const opponents = ["ShadowX", "ProKiller", "NightWolf", "EliteBoy"];
+const randomOpponent = opponents[Math.floor(Math.random() * opponents.length)];
+const game = localStorage.getItem("currentGame") || "Unknown";
+
+document.getElementById("opponent").innerText =
+  "Your opponent: " + randomOpponent;
+
+document.getElementById("game").innerText = game;
+
+function goUpload() {
+  window.location.href = "upload.html";
+}
+</script>
+
+</body>
+<nav class="navbar">
+  <h1>⚡ PACETECH</h1>
+  <div>
+    <a href="tournament.html">Tournament</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+</nav>
+</html>

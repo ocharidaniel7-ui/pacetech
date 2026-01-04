@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<h2>🎮 Pacetech Gaming Login</h2>
+<p>Enter your gamer tag</p>
+
+<input type="text" id="username" placeholder="GamerTag" required>
+<br><br>
+
+<button onclick="login()">Enter Arena</button>
+
+<script>
+function login() {
+  const name = document.getElementById("username").value.trim();
+  if (!name) {
+    alert("Please enter a gamer tag");
+    return;
+  }
+  localStorage.setItem("player", name);
+  localStorage.setItem("wins", localStorage.getItem("wins") || 0);
+  window.location.href = "dashboard.html";
+}
+</script>
+>
+
+<h2>Select Game & Pay</h2>
+
+<p>⚽ FC Mobile — KES 100</p>
+<p>⚽ pes Mobile — KES 100</p>
+<p>🏎️ Rally Fury — KES 50</p>
+
+<button onclick="pay()">Confirm Payment</button>
+
+<script>
+function pay() {
+  alert("Payment successful! Match will be arranged.");
+  window.location.href = "match.html";
+}
+</script>
+
+</body>
+</html>

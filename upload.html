@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Result | Pacetech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>📤 Upload Match Result</h2>
+<p class="status">🔥 Competitive Ranked Match</p>
+
+<p>Please upload a screenshot clearly showing your final win</p>
+
+<input type="file" id="screenshot" accept="image/*">
+<br><br>
+
+<button onclick="submitResult()">Submit Result</button>
+
+<p id="message"></p>
+
+<script>
+function submitResult() {
+  const fileInput = document.getElementById("screenshot");
+  const message = document.getElementById("message");
+
+  if (fileInput.files.length === 0) {
+    alert("Please upload a screenshot before submitting.");
+    return;
+  }
+
+  // Get current wins
+  let wins = localStorage.getItem("wins");
+  wins = wins ? parseInt(wins) : 0;
+
+  // Add win
+  wins += 1;
+  localStorage.setItem("wins", wins);
+// Save match history
+let history = JSON.parse(localStorage.getItem("history")) || [];
+const game = localStorage.getItem("currentGame") || "Unknown";
+
+history.push({
+  game: game,
+  result: "Win",
+  date: new Date().toLocaleString()
+});
+
+localStorage.setItem("history", JSON.stringify(history));
+
+  // Assign rank
+  let rank = "Rookie";
+  if (wins >= 5) rank = "Elite";
+  if (wins >= 10) rank = "Champion";
+
+  localStorage.setItem("rank", rank);
+
+  message.innerText = "✅ Result accepted! Redirecting to leaderboard...";
+
+  setTimeout(() => {
+    window.location.href = "leaderboard.html";
+  }, 1500);
+}
+</script>
+
+</body>
+<nav class="navbar">
+  <h1>⚡ PACETECH</h1>
+  <div>
+    <a href="tournament.html">Tournament</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+</nav>
+</html>

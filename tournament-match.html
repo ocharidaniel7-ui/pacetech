@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Tournament Match | Pacetech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>⚔️ Tournament Match</h2>
+<p id="match"></p>
+
+<button onclick="win()">I Won</button>
+
+<script>
+const players = JSON.parse(localStorage.getItem("tournament")) || [];
+const me = localStorage.getItem("player");
+
+const opponent = players.find(p => p !== me) || "Waiting...";
+
+document.getElementById("match").innerText =
+  me + " vs " + opponent;
+
+function win() {
+  alert("Win recorded. Advancing...");
+  window.location.href = "leaderboard.html";
+}
+</script>
+
+</body>
+</html>

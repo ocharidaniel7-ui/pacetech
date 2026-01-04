@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leaderboard | Pacetech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🏆 Pacetech Leaderboard</h2>
+<p style="text-align:center;">Last Game: <strong id="lastGame"></strong></p>
+<p class="subtitle">Top Competitive Players</p>
+
+<div class="leaderboard-card">
+  <p><strong>Badge:</strong> <span id="badge">🥉</span></p>
+  <p><strong>Player:</strong> You</p>
+  <p><strong>Total Wins:</strong> <span id="wins">0</span></p>
+  <p><strong>Rank:</strong> <span id="rank">Rookie</span></p>
+</div>
+<h3 style="text-align:center;">📜 Match History</h3>
+<ul id="historyList"></ul>
+
+<div class="actions">
+  <button onclick="goTournament()">Play Again</button>
+  <button onclick="resetStats()">Reset Progress</button>
+</div>
+
+<script>
+const wins = parseInt(localStorage.getItem("wins")) || 0;
+const rank = localStorage.getItem("rank") || "Rookie";
+const history = JSON.parse(localStorage.getItem("history")) || [];
+
+document.getElementById("wins").innerText = wins;
+document.getElementById("rank").innerText = rank;
+
+// Badge logic
+let badge = "🥉";
+if (wins >= 5) badge = "🥈";
+if (wins >= 10) badge = "🥇";
+document.getElementById("badge").innerText = badge;
+
+// Show history
+const list = document.getElementById("historyList");
+history.forEach(match => {
+  const li = document.createElement("li");
+  li.innerText = `${match.game} — ${match.result} (${match.date})`;
+  list.appendChild(li);
+});
+
+function goTournament() {
+  window.location.href = "tournament.html";
+}
+
+function resetStats() {
+  localStorage.clear();
+  alert("Progress reset");
+  location.reload();
+  const lastGame = localStorage.getItem("currentGame") || "-";
+document.getElementById("lastGame").innerText = lastGame;
+}
+</script>
+
+</body>
+<nav class="navbar">
+  <h1>⚡ PACETECH</h1>
+  <div>
+    <a href="tournament.html">Tournament</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+</nav>
+</html>

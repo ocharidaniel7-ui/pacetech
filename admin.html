@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>🛂 Admin Control Panel</h1>
+
+<p><strong>Transaction Code:</strong></p>
+<p id="code"></p>
+
+<button onclick="approve()">✅ Approve Win</button>
+<button onclick="reject()">❌ Reject</button>
+
+<script>
+document.getElementById("code").innerText =
+  localStorage.getItem("mpesaCode") || "No payment submitted";
+
+function approve() {
+  let wins = localStorage.getItem("wins") || 0;
+  wins++;
+  localStorage.setItem("wins", wins);
+  alert("Approved. Win added.");
+}
+
+function reject() {
+  alert("Submission rejected.");
+}
+</script>
+
+</body>
+</html>

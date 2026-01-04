@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join Tournament | Pacetech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🏆 Pacetech Tournament</h2>
+<p class="status">🎮 Competitive Mode • Ranked</p>
+
+<p>Select your game to join:</p>
+
+<div class="card">
+  <p><strong>FC Mobile</strong> – KES 100</p>
+ <h3>Select Game</h3>
+
+<select id="gameSelect">
+  <option value="FC Mobile" data-fee="100">FC Mobile — KES 100</option>
+  <option value="eFootball" data-fee="100">eFootball — KES 100</option>
+  <option value="PUBG Mobile" data-fee="150">PUBG Mobile — KES 150</option>
+  <option value="Rally Fury" data-fee="80">Rally Fury — KES 80</option>
+</select>
+
+<br><br>
+
+<button onclick="payAndJoin()">Pay & Join Match</button>
+
+</div>
+
+<script>
+function joinMatch(game) {
+  localStorage.setItem("selectedGame", game);
+  window.location.href = "match.html";
+}
+</script>
+<script>
+function payAndJoin() {
+  const select = document.getElementById("gameSelect");
+  const selectedOption = select.options[select.selectedIndex];
+
+  const game = selectedOption.value;
+  const fee = parseInt(selectedOption.dataset.fee);
+
+  let balance = localStorage.getItem("balance");
+  balance = balance ? parseInt(balance) : 500;
+
+  if (balance < fee) {
+    alert("❌ Not enough balance");
+    return;
+  }
+
+  balance -= fee;
+  localStorage.setItem("balance", balance);
+
+  localStorage.setItem("currentGame", game);
+  localStorage.setItem("currentFee", fee);
+
+ alert(`🧪 MPESA SIMULATION\nKES ${fee} received for ${game}`);
+  window.location.href = "match.html";
+}
+</script>
+
+</body>
+<nav class="navbar">
+  <h1>⚡ PACETECH</h1>
+  <div>
+    <a href="tournament.html">Tournament</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+</nav>
+</html>
